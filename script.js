@@ -1,0 +1,17 @@
+const url = "https://api.open-meteo.com/v1/forecast?latitude=32.52515&longitude=-93.75018&current=temperature_2m,wind_speed_10m&temperature_unit=fahrenheit";
+const button = document.getElementById("check-btn");
+const weatherArea = document.getElementById("weather");
+
+async function getWeather() {
+  const response = await fetch(url);
+  const data = await response.json();
+  console.log(data);
+  console.log("Wind:", data.current.wind_speed_10m);
+  const temp = document.createElement("p");
+  temp.textContent = "Temperature: " + data.current.temperature_2m + " " + data.current_units.temperature_2m;
+  weatherArea.appendChild(temp);
+  weather.textContent = "Temperature: " + data.current.temperature_2m + " " +
+  data.current_units.temperature_2m + ". Wind: " + data.current.wind_speed_10m + " " +
+  data.current_units.wind_speed_10m;
+}
+button.addEventListener("click", getWeather);
